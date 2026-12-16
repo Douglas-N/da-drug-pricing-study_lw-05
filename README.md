@@ -1,40 +1,64 @@
-# Drug Pricing and RWE Dataset Modelling
+
+# Drug Pricing and Real-World Evidence Analytics
 
 ## Project Overview
-This project explores the pricing landscape of high-cost cancer medications using **real-world evidence (RWE)**, including insurance claims, electronic medical records (EMRs), prescription rates, and public reimbursement records.  
 
-The goal is to analyze cost patterns, treatment delays, and prescribing behaviors to generate actionable insights for patients, payers, policymakers, and healthcare providers.
+Exploratory analytical study design investigating oncology drug pricing, reimbursement patterns and access to treatment, with a particular focus on the German healthcare system.
 
----
+The project combines pharmaceutical domain knowledge with data analytics and health economics.
 
-## Key Questions
-- How do cancer drug prices vary across drug types, indications, or healthcare systems?  
-- What delays or barriers affect patient access to high-cost oncology treatment?  
-- Which specialties and regions show the highest or lowest prescribing rates for drugs?  
-- How does patient access to oncology therapies in Germany compare to other areas?
+## Current Project Status
 
----
+Research concept and analytical methodology under development.
 
-## Data Sources
-- **GAmSi** – GKV Arzneimittel-Schnellinformation (German public reimbursement data): [https://www.gkv-gamsi.de](https://www.gkv-gamsi.de)  
-- **Lauer-Taxe** – Germany’s drug price database and Health Care Provider information: [https://www.lauer-fischer.de](https://www.lauer-fischer.de)  
-- **WHO - Global Cancer Observatory (GCO)** – Cancer incidence and prevalence data: [https://gco.iarc.fr/en](https://gco.iarc.fr/en)  
+The current repository documents the research questions, potential data sources and proposed analytical workflow.
 
----
+Data integration, quantitative analysis and dashboard implementation have not yet been completed and verified in the public repository.
 
-## Deliverables
-1. **Interactive Dashboard** – Display price per drug class, region, or year.  
-2. **Geospatial Maps** – Visualize prescribing rates across German states or EU countries.  
-3. **Trend Charts** – Display the evolution of cancer drug costs over time, alongside comparisons with other historical therapies submitted for repricing.  
+## Research Questions
 
----
-## repository Structure
+- How do oncology drug prices evolve over time?
+- How do reimbursement and prescribing patterns vary across regions?
+- What factors may influence access to oncology treatments?
+- How can pricing and reimbursement data support comparative healthcare analysis?
 
-│
-├── data/ # Raw and processed datasets
-├── notebooks/ # Jupyter notebooks for EDA and visualizations
-├── src/ # Scripts for data cleaning, analysis, and modeling
-├── dashboards/ # Interactive dashboards (Plotly, Dash, or Streamlit)
-├── requirements.txt # Python dependencies
-├── README.md
-└── .gitignore
+## Potential Data Sources
+
+- GAmSi — German statutory health insurance pharmaceutical statistics.
+- Lauer-Taxe — Pharmaceutical pricing information, subject to access conditions.
+- IARC Global Cancer Observatory — Cancer incidence and prevalence statistics.
+
+Access to individual patient records, insurance claims and electronic medical records is not currently established.
+
+## Proposed Analytical Workflow
+
+1. Data acquisition and source assessment.
+2. Data cleaning and harmonisation.
+3. Exploratory and comparative analysis.
+4. Temporal and regional trend analysis.
+5. Development of relevant analytical indicators.
+6. Visualisation and reporting.
+
+## Planned Technologies
+
+- Python and Pandas
+- SQL
+- Jupyter Notebook
+- Statistical analysis
+- Plotly and business intelligence tools
+- Git and GitHub
+
+## Proposed Deliverables
+
+- Reproducible analytical notebooks.
+- Drug pricing trend visualisations.
+- Regional comparative analysis.
+- Interactive analytical dashboard.
+
+## Limitations
+
+The project is currently a methodological proposal.
+
+No quantitative findings, validated predictive models or completed dashboards are reported at this stage.
+
+Data availability, comparability and access conditions require further assessment.
