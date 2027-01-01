@@ -1,64 +1,168 @@
+# High-Cost Oncology Drugs in Germany
 
-# Drug Pricing and Real-World Evidence Analytics
+[![Pharmaceutical Analytics Tests](https://github.com/Douglas-N/da-drug-pricing-study_lw-05/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Douglas-N/da-drug-pricing-study_lw-05/actions/workflows/tests.yml)
 
-## Project Overview
+**Real-World Expenditure Analytics and Predictive Modelling**
 
-Exploratory analytical study design investigating oncology drug pricing, reimbursement patterns and access to treatment, with a particular focus on the German healthcare system.
+Research portfolio project by Douglas Norberto, PhD.
 
-The project combines pharmaceutical domain knowledge with data analytics and health economics.
+## Overview
 
-## Current Project Status
+A reproducible pharmaceutical analytics project investigating
+oncology drug expenditure, expenditure concentration and
+forecasting performance in Germany.
 
-Research concept and analytical methodology under development.
+The study focuses on antineoplastic agents and PD-1/PD-L1
+immune checkpoint inhibitors within the German statutory
+health insurance (GKV) system.
 
-The current repository documents the research questions, potential data sources and proposed analytical workflow.
+## Research data
 
-Data integration, quantitative analysis and dashboard implementation have not yet been completed and verified in the public repository.
+- Source: WIdO PharMaAnalyst.
+- Observation period: 2016–2025.
+- 20 annual source exports.
+- 129 aggregated analytical observations.
+- Seven antineoplastic classes and eight checkpoint inhibitors.
+- All 20 expenditure reconciliation checks passed.
+- No missing numerical values in the analytical observations.
 
-## Research Questions
+The records represent annual pharmaceutical aggregates,
+not individual patients or individual clinical outcomes.
 
-- How do oncology drug prices evolve over time?
-- How do reimbursement and prescribing patterns vary across regions?
-- What factors may influence access to oncology treatments?
-- How can pricing and reimbursement data support comparative healthcare analysis?
+## Analytical workflow
 
-## Potential Data Sources
+1. Source data acquisition and provenance verification.
+2. Numerical normalization and quality control.
+3. SQLite database integration and SQL queries.
+4. Expenditure trends and concentration analysis.
+5. Volume and average unit-cost decomposition.
+6. Temporal forecasting benchmarks.
+7. Visualization and automated testing.
 
-- GAmSi — German statutory health insurance pharmaceutical statistics.
-- Lauer-Taxe — Pharmaceutical pricing information, subject to access conditions.
-- IARC Global Cancer Observatory — Cancer incidence and prevalence statistics.
+## Key findings
 
-Access to individual patient records, insurance claims and electronic medical records is not currently established.
+Between 2016 and 2025:
 
-## Proposed Analytical Workflow
+- Overall statutory pharmaceutical expenditure increased by 68.0%.
+- Antineoplastic expenditure increased by 114.9%.
+- PD-1/PD-L1 expenditure increased by 735.3%.
+- Checkpoint inhibitors accounted for approximately 42.5% of
+  the increase in antineoplastic expenditure.
+- Pembrolizumab and nivolumab represented 75.2% of checkpoint
+  inhibitor expenditure in 2025.
 
-1. Data acquisition and source assessment.
-2. Data cleaning and harmonisation.
-3. Exploratory and comparative analysis.
-4. Temporal and regional trend analysis.
-5. Development of relevant analytical indicators.
-6. Visualisation and reporting.
+Between 2024 and 2025, checkpoint inhibitor expenditure fell
+by 1.8%, while antineoplastic expenditure increased by 4.6%.
 
-## Planned Technologies
+The cost-volume decomposition indicated that declining
+prescribed pack volumes outweighed increasing average
+unit costs within the checkpoint inhibitor group.
 
-- Python and Pandas
-- SQL
-- Jupyter Notebook
-- Statistical analysis
-- Plotly and business intelligence tools
-- Git and GitHub
+These findings describe aggregate expenditure patterns.
+They do not establish changes in patient access, negotiated
+prices or treatment effectiveness.
 
-## Proposed Deliverables
+## High-cost oncology context
 
-- Reproducible analytical notebooks.
-- Drug pricing trend visualisations.
-- Regional comparative analysis.
-- Interactive analytical dashboard.
+A German G-BA assessment published in 2025 estimated annual
+pembrolizumab drug costs of approximately EUR 81,439 per
+patient for a specific indication.
+
+This illustrates the economic relevance of modern cancer
+immunotherapies. Such indication-specific treatment costs
+are not directly comparable with the average costs per
+prescribed pack in the PharMaAnalyst dataset.
+
+Hospital-based therapies, including CAR-T cell treatments,
+require additional data sources and are not systematically
+covered by this study.
+
+## Forecasting benchmark
+
+Four approaches were evaluated using expanding-window
+temporal backtesting for 2022–2025.
+
+| Model | Antineoplastics WAPE | Checkpoint inhibitors WAPE |
+|---|---:|---:|
+| Naive baseline | 5.96% | 8.93% |
+| Linear regression | 7.47% | 32.80% |
+| Ridge regression | 7.70% | 35.20% |
+| Random forest regression | 14.46% | 24.74% |
+
+WAPE: Weighted Absolute Percentage Error (lower is better).
+
+![Forecasting benchmark](figures/forecast_benchmark.png)
+
+The historical baseline outperformed the more complex
+models in both analytical groups. This result highlights
+the importance of temporal validation, appropriate
+baselines and dataset size when assessing pharmaceutical
+expenditure forecasts.
+
+Only observations with available prior-year records were
+evaluated. New market entries are not forecast.
+
+## Reproducibility
+
+Implemented in Python using Pandas, NumPy, scikit-learn,
+SQLite and Matplotlib.
+
+Nine automated tests passed locally, including an
+end-to-end integration test using synthetic data.
+
+GitHub Actions runs the automated test suite on Linux.
+
+See [reproducibility instructions](docs/REPRODUCIBILITY.md).
 
 ## Limitations
 
-The project is currently a methodological proposal.
+- Aggregated, predominantly outpatient statutory insurance data.
+- Limited number of annual observations.
+- Coverage depends on the source's annual market selection.
+- Nominal expenditure, without inflation adjustment.
+- Average cost per pack is not the price of an administered dose.
+- Cost-volume decomposition is descriptive, not causal.
+- No patient-level outcomes or negotiated reimbursement data.
+- Retrospective forecasting does not establish prospective accuracy.
 
-No quantitative findings, validated predictive models or completed dashboards are reported at this stage.
+## Development Roadmap
 
-Data availability, comparability and access conditions require further assessment.
+### v0.1.0 — Scientific analytics release
+
+Real-world data integration, quality checks, pharmaceutical
+expenditure analysis, forecasting benchmarks and automated
+testing.
+
+### v0.2.0 — Planned: Automated data acquisition
+
+- Investigate supported pharmaceutical data APIs.
+- Implement authorized, automated source integration.
+- Establish scheduled data ingestion and quality monitoring.
+- Extend high-cost treatment and reimbursement analyses.
+
+### v0.3.0 — Planned: AWS cloud integration
+
+- Amazon S3 for structured data storage.
+- AWS Lambda for suitable automated processing tasks.
+- Amazon EventBridge for scheduled workflow execution.
+- Scalable and reproducible pharmaceutical analytics.
+
+Future functionality is not presented as implemented.
+
+## Sources and references
+
+- [WIdO PharMaAnalyst](https://arzneimittel.wido.de/PharMaAnalyst)
+- [WIdO methodology and information](https://www.wido.de/publikationen-produkte/analytik/pharmaanalyst/)
+- [G-BA pembrolizumab assessment, 2025](https://www.g-ba.de/downloads/40-268-12441/2025-10-16_AM-RL-XII_Pembrolizumab_D-1183_ZD.pdf)
+- [ATC/DDD classification](https://atcddd.fhi.no/atc_ddd_index/)
+- [Scikit-learn documentation](https://scikit-learn.org/stable/)
+- [SQLite documentation](https://www.sqlite.org/docs.html)
+
+## License and data governance
+
+Project code: MIT.
+
+Third-party data retain their original rights.
+Source datasets and the local analytical database are not
+redistributed. Reproduction requires independent acquisition
+of the official source exports.

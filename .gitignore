@@ -4,3 +4,9 @@ __pycache__/
 .DS_Store
 data/raw/
 data/processed/
+
+# Source-derived outputs kept locally
+figures/*.png
+!figures/forecast_benchmark.png
+results/*.json
+!results/forecast_metrics.json
