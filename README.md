@@ -1,5 +1,10 @@
 # High-Cost Oncology Drugs in Germany
 
+## Interactive Dashboard
+
+[Explore the oncology expenditure analytics dashboard](https://oncology-expenditure-de-2016-25.aridbutton256.chatgpt.site)
+
+
 [![Pharmaceutical Analytics Tests](https://github.com/Douglas-N/da-drug-pricing-study_lw-05/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Douglas-N/da-drug-pricing-study_lw-05/actions/workflows/tests.yml)
 
 **Real-World Expenditure Analytics and Predictive Modelling**
