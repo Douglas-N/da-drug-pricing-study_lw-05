@@ -1,0 +1,66 @@
+[
+  {
+    "scope": "L01",
+    "model": "linear",
+    "observations": 28,
+    "MAE_eur": 97483641.6570555,
+    "RMSE_eur": 179556017.59605098,
+    "WAPE_pct": 7.47130428616335
+  },
+  {
+    "scope": "L01",
+    "model": "naive",
+    "observations": 28,
+    "MAE_eur": 77800703.57142857,
+    "RMSE_eur": 155397546.27678904,
+    "WAPE_pct": 5.962772011581578
+  },
+  {
+    "scope": "L01",
+    "model": "random_forest",
+    "observations": 28,
+    "MAE_eur": 188639219.8710375,
+    "RMSE_eur": 412814904.6487393,
+    "WAPE_pct": 14.457615534298082
+  },
+  {
+    "scope": "L01",
+    "model": "ridge",
+    "observations": 28,
+    "MAE_eur": 100509947.80762775,
+    "RMSE_eur": 207963445.9223381,
+    "WAPE_pct": 7.703245294210174
+  },
+  {
+    "scope": "L01FF",
+    "model": "linear",
+    "observations": 28,
+    "MAE_eur": 115095970.0079187,
+    "RMSE_eur": 231205909.7999534,
+    "WAPE_pct": 32.796113081042634
+  },
+  {
+    "scope": "L01FF",
+    "model": "naive",
+    "observations": 28,
+    "MAE_eur": 31322407.14285714,
+    "RMSE_eur": 52854933.81289692,
+    "WAPE_pct": 8.925188315081096
+  },
+  {
+    "scope": "L01FF",
+    "model": "random_forest",
+    "observations": 28,
+    "MAE_eur": 86818590.00223388,
+    "RMSE_eur": 196098975.12626722,
+    "WAPE_pct": 24.73859245509675
+  },
+  {
+    "scope": "L01FF",
+    "model": "ridge",
+    "observations": 28,
+    "MAE_eur": 123537279.04057916,
+    "RMSE_eur": 259802161.6955967,
+    "WAPE_pct": 35.20142862395966
+  }
+]
