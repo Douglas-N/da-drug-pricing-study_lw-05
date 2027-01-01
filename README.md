@@ -166,3 +166,7 @@ Third-party data retain their original rights.
 Source datasets and the local analytical database are not
 redistributed. Reproduction requires independent acquisition
 of the official source exports.
+
+## Technical Documentation & Learning Resources
+
+See the [technical reference guide](docs/TECHNICAL_REFERENCES.md) for official documentation of the programming languages, libraries, analytical methods and engineering tools used in this project.
